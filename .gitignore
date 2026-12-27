@@ -1,0 +1,8 @@
+raw/
+cut/
+big/
+.bin/
+shots/
+node_modules/
+.DS_Store
+props/

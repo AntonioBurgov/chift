@@ -1,0 +1,3 @@
+// node tests/walk.mjs 1440x900 [точки]: снимки от пътя навътре
+import { chrome, sleep } from './chrome.mjs'; const [z = '1440x900', q = '0,1,1.6,2,2.4,2.7,3'] = process.argv.slice(2), [w, h] = z.split('x').map(Number), c = await chrome(), p = await c.open('http://127.0.0.1:8811/index.html', w, h, { mobile: w < 700, own: true });
+await sleep(800); for (const n of q.split(',')) { await p.ev(`scrollTo(0,(document.querySelector('.shop').offsetHeight-document.querySelector('.stage').offsetHeight)*${n}/3)`); await sleep(+n % 1 ? 60 : 600); await p.shot(`shots/walk-${z}-${n}.jpg`); } console.log(p.err); await c.close(); process.exit(0);

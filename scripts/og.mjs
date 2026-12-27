@@ -1,0 +1,2 @@
+// картинката при споделяне: самият сайт на светната витрина
+import { chrome, sleep } from '../tests/chrome.mjs'; const c = await chrome(), p = await c.open('http://127.0.0.1:8811/index.html', 1200, 630); await p.ev(`document.querySelector('.say').style.display='none';document.querySelector('.shade').style.display='none';scrollTo(0,(document.querySelector('.shop').offsetHeight-innerHeight)/3)`); await sleep(1200); await p.shot('assets/img/og.jpg'); await c.close(); process.exit(0);
